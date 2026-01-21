@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- SEO de base -->
+    <title>Ô Potager de Marius | Fruits et légumes du potager</title>
+    <meta name="description" content="Ô Potager de Marius – Vente de fruits et légumes frais, locaux et de saison, issus du potager. Qualité, fraîcheur et circuit court.">
+    <meta name="keywords" content="fruits, légumes, potager, local, bio, maraîcher, circuit court">
+    <meta name="author" content="Ô Potager de Marius">
+
+    <!-- Styles -->
+    <style>
+        /* =============================
+           VARIABLES COULEURS
+           (À ajuster selon la photo de référence)
+        ============================= */
+        :root {
+            --vert-principal: #3a7d44;
+            --vert-clair: #6fb98f;
+            --beige-fond: #f4f1ec;
+            --marron-texte: #3b2f2f;
+            --blanc: #ffffff;
+        }
+
+        /* RESET SIMPLE */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Segoe UI", Roboto, Arial, sans-serif;
+            background-color: var(--beige-fond);
+            color: var(--marron-texte);
+            line-height: 1.6;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* =============================
+           HEADER / HERO
+        ============================= */
+        header {
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)),
+                        url("images/hero-potager.jpg") center/cover no-repeat;
+            color: var(--blanc);
+            min-height: 90vh;
+            display: flex;
+            align-items: center;
+        }
+
+        .hero {
+            max-width: 1200px;
+            margin: auto;
+            padding: 2rem;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.2rem, 5vw, 3.5rem);
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin-bottom: 2rem;
+        }
+
+        .btn-principal {
+            display: inline-block;
+            background-color: var(--vert-clair);
+            color: var(--blanc);
+            padding: 0.9rem 2rem;
+            border-radius: 30px;
+            font-weight: 600;
+            transition: background-color 0.3s ease;
+        }
+
+        .btn-principal:hover {
+            background-color: var(--vert-principal);
+        }
+
+        /* =============================
+           SECTIONS GENERIQUES
+        ============================= */
+        section {
+            padding: 4rem 2rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        section h2 {
+            text-align: center;
+            font-size: 2.2rem;
+            margin-bottom: 2rem;
+            color: var(--vert-principal);
+        }
+
+        /* =============================
+           SECTION A PROPOS
+        ============================= */
+        .a-propos {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .a-propos p {
+            font-size: 1.05rem;
+        }
+
+        /* =============================
+           SECTION PRODUITS
+        ============================= */
+        .produits {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .carte-produit {
+            background-color: var(--blanc);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease;
+        }
+
+        .carte-produit:hover {
+            transform: translateY(-5px);
+        }
+
+        .carte-produit .contenu {
+            padding: 1.5rem;
+        }
+
+        .carte-produit h3 {
+            margin-bottom: 0.5rem;
+            color: var(--vert-principal);
+        }
+
+        /* =============================
+           FOOTER
+        ============================= */
+        footer {
+            background-color: var(--vert-principal);
+            color: var(--blanc);
+            padding: 2rem;
+            text-align: center;
+        }
+
+        /* =============================
+           GALERIE STYLE
+        ============================= */
+        .galerie-wrapper {
+            overflow: hidden;
+            position: relative;
+        }
+
+        .galerie-track {
+            display: flex;
+            gap: 1.5rem;
+            animation: defilement 25s linear infinite;
+        }
+
+        .galerie-track img {
+            width: 300px;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+
+        @keyframes defilement {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* =============================
+           RESPONSIVE
+        ============================= */
+        @media (max-width: 768px) {
+            header {
+                min-height: 70vh;
+            }
+
+            .hero p {
+                font-size: 1.05rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- =============================
+         HERO
+         Image à placer dans /images/hero-potager.jpg
+    ============================= -->
+    <header>
+        <div class="hero">
+            <h1>Ô Potager de Marius</h1>
+            <p>~ Épicerie Fine ~ Charcuteries et Fromages ~ Vins et Bières ~</p>
+            <a href="#produits" class="btn-principal">Découvrir nos produits</a>
+        </div>
+    </header>
+
+    <!-- =============================
+         A PROPOS
+    ============================= -->
+    <section id="apropos">
+        <div class="container a-propos">
+            <div>
+                <h2>Notre potager</h2>
+                <p>
+                    <!-- TEXTE MODIFIABLE -->
+                    Ô Potager de Marius est une exploitation familiale dédiée à la culture de fruits et légumes
+                    de qualité. Nous privilégions les méthodes naturelles, le respect des saisons
+                    et le circuit court.
+                </p>
+            </div>
+            <div>
+                <!-- IMAGE A AJOUTER -->
+                <img src="images/potager.jpg" alt="Potager Ô Potager de Marius">
+            </div>
+        </div>
+    </section>
+
+    <!-- =============================
+         PRODUITS
+    ============================= -->
+    <section id="produits">
+        <div class="container">
+            <h2>Nos produits</h2>
+            <div class="produits">
+
+                <!-- CARTE PRODUIT 1 -->
+                <div class="carte-produit">
+                    <img src="images/produit-legumes.jpg" alt="Légumes frais">
+                    <div class="contenu">
+                        <h3>Légumes de saison</h3>
+                        <p>Récoltés à maturité pour une fraîcheur et un goût incomparables.</p>
+                    </div>
+                </div>
+
+                <!-- CARTE PRODUIT 2 -->
+                <div class="carte-produit">
+                    <img src="images/produit-fruits.jpg" alt="Fruits du potager">
+                    <div class="contenu">
+                        <h3>Fruits du verger</h3>
+                        <p>Des fruits savoureux, cultivés dans le respect de la nature.</p>
+                    </div>
+                </div>
+
+                <!-- CARTE PRODUIT 3 -->
+                <div class="carte-produit">
+                    <img src="images/produit-panier.jpg" alt="Panier de fruits et légumes">
+                    <div class="contenu">
+                        <h3>Paniers gourmands</h3>
+                        <p>Un assortiment de produits frais, idéal pour toute la famille.</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- =============================
+         GALERIE PHOTO (défilement horizontal)
+    ============================= -->
+    <section id="galerie">
+        <div class="container">
+            <h2>Galerie du potager</h2>
+            <!--
+                POUR AJOUTER DES PHOTOS :
+                - Place les images dans le dossier /images/
+                - Duplique simplement les <img> ci-dessous
+            -->
+            <div class="galerie-wrapper">
+                <div class="galerie-track">
+                    <img src="images/galerie1.jpg" alt="Potager Ô Potager de Marius">
+                    <img src="images/galerie2.jpg" alt="Récolte du potager">
+                    <img src="images/galerie3.jpg" alt="Légumes frais du potager">
+                    <img src="images/galerie4.jpg" alt="Culture maraîchère locale">
+                    <img src="images/galerie5.jpg" alt="Culture maraîchère locale">
+                    <img src="images/galerie6.jpg" alt="Culture maraîchère locale">
+                    <img src="images/galerie7.jpg" alt="Culture maraîchère locale">
+                    <img src="images/galerie8.jpg" alt="Culture maraîchère locale">
+                    <img src="images/galerie9.jpg" alt="Culture maraîchère locale">
+                    <img src="images/galerie10.jpg" alt="Culture maraîchère locale">
+                    <img src="images/galerie11.jpg" alt="Culture maraîchère locale">
+                    <img src="images/galerie12.jpg" alt="Culture maraîchère locale">
+                    <img src="images/galerie13.jpg" alt="Culture maraîchère locale">
+                    <img src="images/galerie14.jpg" alt="Culture maraîchère locale">
+                    <img src="images/galerie15.jpg" alt="Culture maraîchère locale">
+                    <img src="images/galerie16.jpg" alt="Culture maraîchère locale">
+                    <img src="images/galerie17.jpg" alt="Culture maraîchère locale">
+                    <img src="images/galerie18.jpg" alt="Culture maraîchère locale">
+                    <img src="images/galerie19.jpg" alt="Culture maraîchère locale">
+                    <img src="images/galerie20.jpg" alt="Culture maraîchère locale">
+                    <img src="images/galerie21.jpg" alt="Culture maraîchère locale">
+                    <img src="images/galerie22.jpg" alt="Culture maraîchère locale">
+                    <img src="images/galerie23.jpg" alt="Culture maraîchère locale">
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =============================
+         AVIS CLIENTS
+    ============================= -->
+    <section id="avis">
+        <div class="container">
+            <h2>Avis clients</h2>
+            <!--
+                TU POURRAS AJOUTER D'AUTRES AVIS ICI PLUS TARD
+            -->
+            <div class="produits">
+                <div class="carte-produit">
+                    <div class="contenu">
+                        <h3>Marie L.</h3>
+                        <p>Produits toujours frais et savoureux. On sent la passion du métier.</p>
+                    </div>
+                </div>
+                <div class="carte-produit">
+                    <div class="contenu">
+                        <h3>Jean P.</h3>
+                        <p>Excellent rapport qualité-prix, je recommande sans hésiter.</p>
+                    </div>
+                </div>
+                <div class="carte-produit">
+                    <div class="contenu">
+                        <h3>Sophie D.</h3>
+                        <p>Des légumes locaux et de saison, exactement ce que je cherchais.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =============================
+         CONTACT & LOCALISATION
+    ============================= -->
+    <section id="contact">
+        <div class="container a-propos">
+            <div>
+                <h2>Contact</h2>
+                <!-- INFORMATIONS A MODIFIER -->
+                <p><strong>Téléphone :</strong> 06 85 85 63 25</p>
+                <p><strong>Email :</strong> opotagerdemarius@gmail.com</p>
+                <p><strong>Facebook :</strong> <a href="https://www.facebook.com/opotagerdemarius" target="_blank">Ô Potager de Marius</a></p>
+                <p><strong>Horaires :</strong> Du lundi au samedi – 9h à 18h</p>
+                <p><strong>Horaires :</strong> 7 place de l’horloge , Clarensac, France</p>
+            </div>
+            <div> 
+                <h2>Localisation</h2>
+                <!--
+                    TU POURRAS REMPLACER L'IFRAME PAR TA VRAIE ADRESSE GOOGLE MAPS
+                -->
+                <iframe 
+                    src="https://www.google.com/maps?q=France&output=embed" 
+                    width="100%" 
+                    height="300" 
+                    style="border:0; border-radius:15px;" 
+                    loading="lazy">
+                </iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- =============================
+         FOOTER
+    ============================= -->
+    <footer>
+        <p>© 2026 Ô Potager de Marius – Tous droits réservés</p>
+    </footer>
+
+</body>
+</html>
